@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>칼로리 버너! 맞춤형 탄단지 소모 퀘스트</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gmarket+Sans:wght=500;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>🔥 칼로리 버너</h1>
+            <p id="today-date" class="subtitle">2026년 00월 00일 오늘의 퀘스트 🚀</p>
+        </header>
+
+        <section class="profile-input-card">
+            <h3>👤 나의 신체 스펙 입력</h3>
+            <div class="profile-grid">
+                <div class="profile-item">
+                    <label>성별</label>
+                    <select id="profile-gender">
+                        <option value="male" selected>남성</option>
+                        <option value="female">여성</option>
+                    </select>
+                </div>
+                <div class="profile-item">
+                    <label>키(cm)</label>
+                    <input type="number" id="profile-height" value="188">
+                </div>
+                <div class="profile-item">
+                    <label>몸무게(kg)</label>
+                    <input type="number" id="profile-weight" value="76">
+                </div>
+                <div class="profile-item">
+                    <label>만 나이(세)</label>
+                    <input type="number" id="profile-age" value="24">
+                </div>
+            </div>
+            <button type="button" class="calc-btn" onclick="setupPersonalBMR()">나의 맞춤 칼로리 적용하기 ⚡</button>
+        </section>
+
+        <section id="db-card" class="dashboard-card">
+            <div class="bmr-box">
+                <span class="stat-label">나의 권장 섭취량</span>
+                <span id="target-kcal-display" class="stat-value">2,725 kcal</span>
+                <span id="bmr-hint" class="hint-text">(기초대사량: 1,817kcal)</span>
+            </div>
+            <div class="current-box">
+                <span class="stat-label">소모 후 남은 칼로리</span>
+                <span id="current-kcal" class="stat-value total-active">2,725 kcal</span>
+            </div>
+        </section>
+
+        <section id="comment-box" class="comment-section">
+            🏃‍♂️ 신체 스펙을 입력하고 아래 운동을 클릭해 칼로리를 태워보세요!
+        </section>
+
+        <section class="nutrient-progress-section">
+            <div class="section-title-row">
+                <h3>📊 남은 영양소 소모 게이지</h3>
+                <span id="level-display" class="level-badge-text">체력 보존 중 🛌 (0%)</span>
+            </div>
+            
+            <div class="progress-group">
+                <div class="progress-label">
+                    <span>🌾 탄수화물 잔여량</span>
+                    <span id="carbs-ratio">341g / 341g</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="carbs-bar" class="progress-bar carbs" style="width: 100%;"></div>
+                </div>
+            </div>
+
+            <div class="progress-group">
+                <div class="progress-label">
+                    <span>🥩 단백질 잔여량</span>
+                    <span id="protein-ratio">136g / 136g</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="protein-bar" class="progress-bar protein" style="width: 100%;"></div>
+                </div>
+            </div>
+
+            <div class="progress-group">
+                <div class="progress-label">
+                    <span>🥑 지방 잔여량</span>
+                    <span id="fat-ratio">76g / 76g</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="fat-bar" class="progress-bar fat" style="width: 100%;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="meal-input-section">
+            <h3>🏃‍♂️ 오늘 수행한 활동 체크인</h3>
+            
+            <div class="meal-card">
+                <div class="meal-header">🏫 1. 주중 갓생 & 카페 알바 루틴 (Campus & Part-time)</div>
+                <div class="food-presets">
+                    <button type="button" class="food-chip" onclick="burnNutrients('daily', 'stairs')">🧗‍♂️ 강의실 계단 오르기</button>
+                    <button type="button" class="food-chip" onclick="burnNutrients('daily', 'walk')">🚶‍♂️ 등하교 걷기 15분</button>
+                    <button type="button" class="food-chip" onclick="burnNutrients('daily', 'standing')">🧍‍♂️ 전철/버스 서서 가기</button>
+                    <button type="button" class="food-chip" onclick="burnNutrients('daily', 'cafe')">☕ 카페 알바 근무 1시간</button>
+                    <button type="button" class="food-chip" onclick="burnNutrients('daily', 'clean')">🧹 매장 마감 청소/분리수거</button>
+                    <button type="button" class="food-chip" onclick="burnNutrients('daily', 'fidgeting')">🧠 시험공부 & 과제 1시간</button>
+                    <button type="button" class="food-chip" onclick="burnNutrients('daily', 'stretching')">🙆‍♂️ 틈새 스트레칭 10분</button>
+                </div>
+                <div class="manual-layout">
+                    <div class="input-col"><label>탄수(g)</label> <input type="number" id="daily-carbs" value="0" min="0" onchange="updateTotal()"></div>
+                    <div class="input-col"><label>단백(g)</label> <input type="number" id="daily-protein" value="0" min="0" onchange="updateTotal()"></div>
+                    <div class="input-col"><label>지방(g)</label> <input type="number" id="daily-fat" value="0" min="0" onchange="updateTotal()"></div>
+                </div>
+            </div>
+
+            <div class="meal-card">
+                <div class="meal-header">🏋️‍♂️ 2. 공강 & 쉬는 날 본격 운동 루틴 (Workout & Sports)</div>
+                <div class="food-presets">
+                    <button type="button" class="food-chip" onclick="burnNutrients('workout', 'weights')">💪 헬스장 웨이트 1시간</button>
+                    <button type="button" class="food-chip" onclick="burnNutrients('workout', 'running')">自由 유산소 러닝 30분</button>
+                    <button type="button" class="food-chip" onclick="burnNutrients('workout', 'soccer')">⚽ 축구/풋살 경기 1시간</button>
+                    <button type="button" class="food-chip" onclick="burnNutrients('workout', 'cycle')">🚴‍♂️ 자전거 라이딩 40분</button>
+                    <button type="button" class="food-chip" onclick="burnNutrients('workout', 'jumprope')">🏃‍♂️ 맨몸 줄넘기 1000개</button>
+                    <button type="button" class="food-chip" onclick="burnNutrients('workout', 'pushup')">🤸‍♂️ 팔굽혀펴기 100개</button>
+                    <button type="button" class="food-chip" onclick="burnNutrients('workout', 'squat')">🦵 맨몸 스쿼트 50개</button>
+                </div>
+                <div class="manual-layout">
+                    <div class="input-col"><label>탄수(g)</label> <input type="number" id="workout-carbs" value="0" min="0" onchange="updateTotal()"></div>
+                    <div class="input-col"><label>단백(g)</label> <input type="number" id="workout-protein" value="0" min="0" onchange="updateTotal()"></div>
+                    <div class="input-col"><label>지방(g)</label> <input type="number" id="workout-fat" value="0" min="0" onchange="updateTotal()"></div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p class="warning-text">⚠️ 이 앱은 보건의료정보학 실습용 맞춤형 헬스케어 웹앱입니다. 대사량 산출 공식은 글로벌 의학 표준인 해리스-베네딕트 방정식(Harris-Benedict Equation)의 대한민국 표준 만 나이 기준 연산법을 따르며, 전문 의사의 의학적 진단이나 처방을 대신하지 않습니다.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

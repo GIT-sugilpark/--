@@ -1,0 +1,372 @@
+/* ==========================================
+   [칼로리 버너] 아이 컴포트 다크 테마 (칸 깨짐 완벽 보정)
+   ========================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+}
+
+body {
+    background: #1a1c23;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #e2e8f0; 
+}
+
+.app-container {
+    width: 100%;
+    max-width: 500px; /* 고정 너비로 브라우저 파괴 방지 */
+    background: #222531;
+    border-radius: 24px;
+    padding: 25px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    border: 1px solid #2d3142;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-family: 'Gmarket Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: #ffffff;
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: #ff5252;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* 신체 스펙 입력 영역 */
+.profile-input-card {
+    background: #2a2e3f;
+    border-radius: 16px;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #343a52;
+}
+
+.profile-input-card h3 {
+    font-family: 'Gmarket Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin-bottom: 12px;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 완벽한 4열 격자 고정 */
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.profile-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-item label {
+    font-size: 0.72rem;
+    color: #94a3b8;
+    margin-bottom: 5px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.profile-item input, .profile-item select {
+    width: 100%;
+    padding: 8px 4px;
+    border: 1px solid #3e4461;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.82rem;
+    font-weight: bold;
+    background: #1a1c23;
+    color: #ffffff;
+    outline: none;
+}
+
+.profile-item input:focus, .profile-item select:focus {
+    border-color: #ff5252;
+}
+
+.calc-btn {
+    width: 100%;
+    background: linear-gradient(90deg, #575fcf 0%, #3880ff 100%);
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.calc-btn:hover {
+    background: #ff5252;
+    transform: translateY(-1px);
+}
+
+/* 대시보드 스코어 레이아웃 */
+.dashboard-card {
+    background: #2a2e3f;
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    border: 1px solid #343a52;
+    text-align: center;
+    transition: all 0.4s ease;
+}
+
+/* 0kcal 성공 화염 테마 */
+.dashboard-card.burned-out {
+    background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+    box-shadow: 0 10px 25px rgba(255, 75, 43, 0.3);
+    border: 1px solid #ffffff;
+}
+
+.dashboard-card.burned-out .stat-label, 
+.dashboard-card.burned-out .hint-text {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.dashboard-card.burned-out .stat-value {
+    color: #ffffff !important;
+}
+
+.bmr-box, .current-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.bmr-box {
+    border-right: 1px solid #343a52;
+}
+.dashboard-card.burned-out .bmr-box {
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.total-active {
+    color: #ff5252;
+}
+
+.hint-text {
+    font-size: 0.65rem;
+    color: #64748b;
+}
+
+/* 코멘트 알림창 */
+.comment-section {
+    background: #ff9f43;
+    color: #1a1c23;
+    padding: 14px;
+    border-radius: 14px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.comment-section .calc-btn {
+    display: inline-block;
+    margin-top: 10px;
+    width: auto;
+    padding: 6px 16px;
+    background: #1a1c23;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+}
+
+/* 프로그레스 소모 게이지 구역 */
+.nutrient-progress-section {
+    background: #2a2e3f;
+    padding: 18px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    border: 1px solid #343a52;
+}
+
+.section-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-left: 4px solid #ff5252;
+    padding-left: 8px;
+}
+
+.nutrient-progress-section h3 {
+    font-family: 'Gmarket Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: #ffffff;
+}
+
+.level-badge-text {
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #1a1c23;
+    background: #ffca28;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.progress-group {
+    margin-bottom: 14px;
+}
+
+.progress-group:last-child {
+    margin-bottom: 0;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+    color: #cbd5e1;
+    font-weight: 600;
+}
+
+.progress-bar-container {
+    width: 100%;
+    background: #1a1c23;
+    height: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 100%;
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+.carbs { background: #ffa000; }
+.protein { background: #ff5252; }
+.fat { background: #00e676; }
+
+/* 운동 카드 내부 여백 및 가로 정렬 보정 핵심 */
+.meal-card {
+    background: #2a2e3f;
+    border-radius: 16px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #343a52;
+}
+
+.meal-header {
+    font-family: 'Gmarket Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.82rem;
+    color: #64b5f6;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #343a52;
+    padding-bottom: 6px;
+}
+
+.food-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #343a52;
+}
+
+.food-chip {
+    background: #1a1c23;
+    border: 1px solid #3e4461;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    cursor: pointer;
+    color: #cbd5e1;
+}
+
+.food-chip:hover {
+    background: #64b5f6;
+    color: #1a1c23;
+    border-color: #64b5f6;
+}
+
+/* ⚠️ 하단 수동 수치 폼 3분할 겹침 방지 보정 */
+.manual-layout {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3분할 강제 고정 */
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.input-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.input-col label {
+    font-size: 0.72rem;
+    color: #94a3b8;
+    font-weight: bold;
+    text-align: center;
+}
+
+.input-col input {
+    width: 100%;
+    padding: 7px;
+    border: 1px solid #3e4461;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    background: #1a1c23;
+    color: #fff;
+    outline: none;
+}
+
+footer {
+    margin-top: 25px;
+    border-top: 1px solid #343a52;
+    padding-top: 15px;
+}
+
+.warning-text {
+    font-size: 0.68rem;
+    color: #64748b;
+    text-align: justify;
+    line-height: 1.5;
+}
